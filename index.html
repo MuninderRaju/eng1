@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TS TET English Pedagogy – Part 1</title>
+
+<style>
+body{font-family:Arial,sans-serif;background:#eef2f7;margin:0;padding:10px}
+.container{max-width:950px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+h2{text-align:center;color:#1f2d3d}
+.timer{text-align:center;font-size:18px;color:#c0392b;font-weight:bold;margin-bottom:15px}
+.question{margin-bottom:15px;padding:10px;border-bottom:1px solid #ddd}
+.question p{font-weight:bold}
+.options label{display:block;margin:6px 0;padding:4px;cursor:pointer}
+.correct{background:#d4edda}
+.wrong{background:#f8d7da}
+.answer{margin-top:5px;font-size:14px;font-weight:bold;color:#155724}
+button{width:100%;padding:12px;font-size:16px;background:#2c3e50;color:#fff;border:none;border-radius:5px}
+.result{text-align:center;font-size:18px;font-weight:bold;margin-top:20px}
+footer{text-align:center;font-weight:bold;margin-top:30px}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h2>TS TET – Paper II (ENGLISH)<br>PART–1 : Pedagogy Basics</h2>
+
+<div class="timer" id="timer">Time Left: 20:00</div>
+
+<form id="quizForm">
+
+<script>
+const questions = [
+{q:"Students are afraid of speaking English in class. What should the teacher do first?",
+o:["Correct every mistake immediately","Encourage free expression","Give more grammar rules","Conduct frequent tests"],a:1},
+
+{q:"The main aim of teaching English at upper primary level is to develop:",
+o:["Exam writing skills","Communication skills","Grammar knowledge","Translation ability"],a:1},
+
+{q:"A teacher allows students to express ideas freely even with mistakes. This shows:",
+o:["Exam oriented teaching","Child-centred approach","Rigid teaching","Punishment based teaching"],a:1},
+
+{q:"When learners actively participate in activities, the role of teacher is mainly:",
+o:["Instructor","Controller","Facilitator","Examiner"],a:2},
+
+{q:"A teacher relates lesson content to students’ daily life. This follows the principle of:",
+o:["Known to unknown","Simple to complex","Life centred learning","Rote learning"],a:2},
+
+{q:"In a child-centred classroom, learning mainly depends on:",
+o:["Teacher explanation","Student activity","Textbook","Examination"],a:1},
+
+{q:"A teacher focuses more on meaning than accuracy during initial learning stage. This supports:",
+o:["Grammar focus","Communication focus","Translation method","Memorisation"],a:1},
+
+{q:"Which practice best motivates learners to use English?",
+o:["Frequent correction","Pair and group work","More homework","Strict discipline"],a:1},
+
+{q:"The teacher plans activities keeping learner needs in mind. This reflects:",
+o:["Teacher dominance","Learner-centred teaching","Textbook centred teaching","Exam centred teaching"],a:1},
+
+{q:"Which is the most suitable role of an English teacher?",
+o:["Authority","Guide","Punisher","Evaluator"],a:1},
+
+{q:"A teacher observes students during activities and gives feedback. This indicates:",
+o:["Summative assessment","Formative approach","Final testing","Ranking"],a:1},
+
+{q:"Learning becomes effective when students are:",
+o:["Silent listeners","Active participants","Note writers","Rule memorisers"],a:1},
+
+{q:"A supportive classroom atmosphere mainly helps to develop:",
+o:["Fear","Confidence","Competition","Rote memory"],a:1},
+
+{q:"Which principle supports learning from students’ experiences?",
+o:["Drill and practice","Activity based learning","Lecture method","Translation"],a:1},
+
+{q:"Teacher asks open-ended questions to encourage thinking. This promotes:",
+o:["Rote learning","Critical thinking","Exam preparation","Silence"],a:1},
+
+{q:"The best way to develop interest in English is:",
+o:["More tests","Meaningful activities","Strict rules","Punishment"],a:1},
+
+{q:"A teacher allows peer interaction in class mainly to promote:",
+o:["Noise","Collaboration","Indiscipline","Competition"],a:1},
+
+{q:"When mistakes are treated as part of learning, it helps students to:",
+o:["Fear English","Avoid speaking","Gain confidence","Stop participation"],a:2},
+
+{q:"Which approach focuses on learner needs and abilities?",
+o:["Teacher-centred","Child-centred","Textbook-centred","Exam-centred"],a:1},
+
+{q:"Learning English becomes meaningful when it is:",
+o:["Grammar based","Life related","Exam oriented","Rule centred"],a:1},
+
+{q:"Teacher gives students freedom to express ideas. This mainly develops:",
+o:["Accuracy","Fluency","Memorisation","Writing speed"],a:1},
+
+{q:"A friendly teacher-student relationship supports:",
+o:["Discipline only","Effective learning","Fear","Competition"],a:1},
+
+{q:"Which classroom practice reflects learner autonomy?",
+o:["Teacher explains everything","Students choose activities","Teacher controls answers","Strict monitoring"],a:1},
+
+{q:"Encouraging students to ask questions mainly develops:",
+o:["Fear","Curiosity","Silence","Discipline"],a:1},
+
+{q:"Learning is effective when teaching is:",
+o:["Teacher dominated","Student centred","Textbook bound","Exam driven"],a:1},
+
+{q:"The primary responsibility of the teacher is to:",
+o:["Complete syllabus","Support learning","Conduct tests","Maintain silence"],a:1},
+
+{q:"When students learn by doing activities, learning becomes:",
+o:["Passive","Active","Mechanical","Rote"],a:1},
+
+{q:"Which factor most influences language learning?",
+o:["Punishment","Motivation","Exams","Homework"],a:1},
+
+{q:"A teacher values student responses even if imperfect. This builds:",
+o:["Fear","Confidence","Competition","Confusion"],a:1},
+
+{q:"Effective English teaching should primarily focus on:",
+o:["Rules","Marks","Communication","Translation"],a:2}
+];
+
+questions.forEach((q,i)=>{
+document.write(`
+<div class="question">
+<p>Q${i+1}. ${q.q}</p>
+<div class="options">
+${q.o.map((op,j)=>`
+<label>
+<input type="radio" name="q${i}" value="${j}"> ${op}
+</label>`).join("")}
+</div>
+<div class="answer" id="ans${i}" style="display:none"></div>
+</div>`);
+});
+</script>
+
+<button type="button" onclick="submitQuiz()">Submit</button>
+</form>
+
+<div class="result" id="result"></div>
+
+<footer>
+Prepared & Designed by<br>
+A Muninder Raju<br>
+GHM ZPHS CHINCHOLI B Nirmal Dist<br>
+muninderadluri@gmail.com
+</footer>
+</div>
+
+<script>
+let t=20*60;
+const timer=document.getElementById("timer");
+const intv=setInterval(()=>{
+let m=Math.floor(t/60),s=t%60;
+timer.textContent=`Time Left: ${m}:${s<10?'0'+s:s}`;
+t--;
+if(t<0){clearInterval(intv);submitQuiz();}
+},1000);
+
+function submitQuiz(){
+clearInterval(intv);
+let score=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name=q${i}]:checked`);
+let opts=document.getElementsByName(`q${i}`);
+opts.forEach(r=>{
+r.disabled=true;
+if(r.value==q.a){r.parentElement.classList.add("correct");}
+if(selected && r.checked && r.value!=q.a){r.parentElement.classList.add("wrong");}
+});
+if(selected && selected.value==q.a){score++;}
+document.getElementById(`ans${i}`).style.display="block";
+document.getElementById(`ans${i}`).innerHTML="✔ Correct Answer : "+q.o[q.a];
+});
+document.getElementById("result").innerHTML=
+`Score : ${score}/30 <br> Percentage : ${(score/30*100).toFixed(2)}%`;
+}
+</script>
+
+</body>
+</html>
